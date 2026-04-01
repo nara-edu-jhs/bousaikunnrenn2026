@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>地図クリックで座標取得（附属中中心・精密版）</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<style>
+  #map { height: 90vh; }
+  #info { padding:10px; font-size:16px; }
+</style>
+</head>
+
+<body>
+
+<div id="info">地図をクリックすると座標が表示されます</div>
+<div id="map"></div>
+
+<script>
+// ★あなたが指定した正確な座標
+var schoolLat = 34.696500;
+var schoolLng = 135.816615;
+
+// 地図初期表示
+var map = L.map('map').setView([schoolLat, schoolLng], 17);
+
+// 地図タイル
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+// 学校に初期マーカー
+L.marker([schoolLat, schoolLng]).addTo(map)
+  .bindPopup("奈良教育大学附属中学校")
+  .openPopup();
+
+var marker;
+
+// クリックでマーカー＋座標表示
+map.on('click', function(e) {
+  if (marker) {
+    map.removeLayer(marker);
+  }
+
+  marker = L.marker(e.latlng).addTo(map);
+
+  const lat = e.latlng.lat.toFixed(6);
+  const lng = e.latlng.lng.toFixed(6);
+
+  document.getElementById("info").innerHTML =
+    "緯度: " + lat +
+    " / 経度: " + lng;
+});
+</script>
+
+</body>
+</html>
